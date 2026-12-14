@@ -1,0 +1,11 @@
+# Set KTT_CONFIG=config/config.yaml to load a local copy. Environment wins.
+http_addr: "127.0.0.1:8080"
+# Start the scheduler inside the HTTP process. Override with KTT_CRON_ENABLED.
+cron_enabled: true
+# KTT_MEDIA_DIR should point to persistent storage. KTT_MEDIA_BASE_URL
+# can be an HTTPS CDN prefix mapped to the local /media/ origin.
+media_dir: "uploads"
+media_base_url: "/media"
+# Supply KTT_MYSQL_DSN, KTT_REDIS_PASSWORD and KTT_JWT_SECRET via the environment.
+redis_addr: "127.0.0.1:16379"
+redis_db: 0

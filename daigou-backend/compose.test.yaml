@@ -1,0 +1,30 @@
+name: ktt-w01-test
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:13306:3306"
+    environment:
+      MYSQL_DATABASE: ktt_test
+      MYSQL_USER: ktt_test
+      MYSQL_PASSWORD: ${KTT_TEST_PASSWORD:?set KTT_TEST_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h127.0.0.1 -uktt_test ktt_test -e 'SELECT 1'"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:16379:6379"
+    environment:
+      REDISCLI_AUTH: ${KTT_REDIS_PASSWORD:?set KTT_REDIS_PASSWORD}
+    command: ["sh", "-c", "exec redis-server --save '' --appendonly no --requirepass \"$$REDISCLI_AUTH\""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

@@ -1,0 +1,9 @@
+/config/config.yaml
+/.env
+/*.db
+/*.db-*
+/*.sqlite*
+/bin/
+/uploads/
+*.exe
+coverage.out
